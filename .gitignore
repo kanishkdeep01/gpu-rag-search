@@ -1,0 +1,16 @@
+# Python virtual environment and bytecode
+.venv/
+__pycache__/
+*.py[cod]
+
+# Environment secrets (API keys)
+.env
+
+# Raw downloaded corpora and generated indexes
+data/
+*.faiss
+*.index
+
+# Test cache and OS noise
+.pytest_cache/
+.DS_Store
