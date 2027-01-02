@@ -11,16 +11,20 @@ MODEL_NAME = "all-MiniLM-L6-v2"
 
 
 def load_chunks(path: Path) -> list[dict]:
-    chunks = []
     with path.open("r", encoding="utf-8") as f:
-        for line in f:
-            chunks.append(json.loads(line))
-    return chunks
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def format_for_indexing(chunk: dict) -> str:
+    heading = chunk.get("heading", "").strip()
+    if heading:
+        return f"{chunk['source']} | {heading}\n\n{chunk['text']}"
+    return f"{chunk['source']}\n\n{chunk['text']}"
 
 
 def main() -> None:
     chunks = load_chunks(CHUNKS_PATH)
-    texts = [chunk["text"] for chunk in chunks]
+    texts = [format_for_indexing(chunk) for chunk in chunks]
     print(f"Loaded {len(texts)} chunks. Encoding with {MODEL_NAME}...")
 
     model = SentenceTransformer(MODEL_NAME)
@@ -30,16 +34,14 @@ def main() -> None:
         show_progress_bar=True,
         convert_to_numpy=True,
         normalize_embeddings=True,
-        
     )
-    embeddings = np.ascontiguousarray(embeddings,dtype="float32")
+    embeddings = np.ascontiguousarray(embeddings, dtype="float32")
 
     dim = embeddings.shape[1]
     index = faiss.IndexFlatIP(dim)
     index.add(embeddings)
 
-    faiss.write_index(index,str(INDEX_PATH))
-
+    faiss.write_index(index, str(INDEX_PATH))
     print(f"Saved FAISS index: ntotal={index.ntotal}, dim={index.d} -> {INDEX_PATH}")
 
 

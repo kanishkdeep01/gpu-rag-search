@@ -5,7 +5,7 @@ from app.retriever import Retriever
 
 load_dotenv()
 
-MODEL_NAME = "gemini-helium"
+MODEL_NAME = "gemini-3.1-flash-lite"
 
 SYSTEM_INSTRUCTION = """You are a technical assistant answering questions strictly from the provided PyTorch documentation excerpts.
 Rules:
@@ -53,6 +53,7 @@ class RAGPipeline:
             system_instruction = SYSTEM_INSTRUCTION,
             input = prompt,
             store = False,
+            timeout = 60.0,
             generation_config = {
                 "thinking_level": "minimal",
                 "max_output_tokens": 1500,

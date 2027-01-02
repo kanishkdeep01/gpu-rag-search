@@ -1,0 +1,722 @@
+{
+  "summary": {
+    "run_name": "m2_step2_chunking",
+    "mode": "retrieval",
+    "k_primary": 4,
+    "k_wide": 10,
+    "retrieval": {
+      "overall_answerable": {
+        "count": 20,
+        "recall@4": 0.95,
+        "source_recall@4": 1.0,
+        "recall@10": 1.0,
+        "mrr@4": 0.9,
+        "mrr@10": 0.9062,
+        "precision@4": 0.4625
+      },
+      "by_category": {
+        "conceptual": {
+          "count": 10,
+          "recall@4": 1.0,
+          "source_recall@4": 1.0,
+          "recall@10": 1.0,
+          "mrr@4": 0.9,
+          "mrr@10": 0.9,
+          "precision@4": 0.55
+        },
+        "exact_flag": {
+          "count": 10,
+          "recall@4": 0.9,
+          "source_recall@4": 1.0,
+          "recall@10": 1.0,
+          "mrr@4": 0.9,
+          "mrr@10": 0.9125,
+          "precision@4": 0.375
+        }
+      },
+      "retrieval_latency_ms": {
+        "p50": 4.62,
+        "p95": 6.03,
+        "mean": 4.67
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "c01",
+      "category": "conceptual",
+      "question": "How does GradScaler prevent float16 gradient underflow during mixed precision training?",
+      "expected_sources": [
+        "amp_examples.md"
+      ],
+      "retrieval_ms": 6.45,
+      "top_k_chunk_ids": [
+        "amp_examples.md::4",
+        "amp_examples.md::0",
+        "amp_examples.md::1",
+        "amp_examples.md::2"
+      ],
+      "top_k_scores": [
+        0.5753,
+        0.5668,
+        0.5213,
+        0.5153
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 0.5,
+      "mrr_wide": 0.5,
+      "precision_k": 0.25
+    },
+    {
+      "id": "c02",
+      "category": "conceptual",
+      "question": "How should you perform gradient clipping correctly when using GradScaler in Automatic Mixed Precision?",
+      "expected_sources": [
+        "amp_examples.md"
+      ],
+      "retrieval_ms": 4.86,
+      "top_k_chunk_ids": [
+        "amp_examples.md::2",
+        "amp_examples.md::4",
+        "amp_examples.md::3",
+        "amp_examples.md::0"
+      ],
+      "top_k_scores": [
+        0.5904,
+        0.559,
+        0.552,
+        0.5425
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.75
+    },
+    {
+      "id": "c03",
+      "category": "conceptual",
+      "question": "How does the PyTorch CUDA caching memory allocator affect what nvidia-smi reports as used GPU memory?",
+      "expected_sources": [
+        "cuda.md",
+        "faq.md"
+      ],
+      "retrieval_ms": 4.66,
+      "top_k_chunk_ids": [
+        "cuda.md::20",
+        "cuda.md::25",
+        "hip.rst::5",
+        "cuda.md::90"
+      ],
+      "top_k_scores": [
+        0.801,
+        0.7379,
+        0.7263,
+        0.6936
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.25
+    },
+    {
+      "id": "c04",
+      "category": "conceptual",
+      "question": "What are the general rules for determining whether two tensors are broadcastable in PyTorch?",
+      "expected_sources": [
+        "broadcasting.md"
+      ],
+      "retrieval_ms": 4.65,
+      "top_k_chunk_ids": [
+        "broadcasting.md::4",
+        "broadcasting.md::0",
+        "broadcasting.md::1",
+        "broadcasting.md::3"
+      ],
+      "top_k_scores": [
+        0.7293,
+        0.7213,
+        0.692,
+        0.6684
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.5
+    },
+    {
+      "id": "c05",
+      "category": "conceptual",
+      "question": "What is the difference between no-grad mode and setting requires_grad=False in PyTorch autograd?",
+      "expected_sources": [
+        "autograd.md"
+      ],
+      "retrieval_ms": 4.71,
+      "top_k_chunk_ids": [
+        "autograd.md::14",
+        "autograd.md::15",
+        "autograd.md::18",
+        "autograd.md::16"
+      ],
+      "top_k_scores": [
+        0.7196,
+        0.6967,
+        0.6812,
+        0.6582
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 1.0
+    },
+    {
+      "id": "c06",
+      "category": "conceptual",
+      "question": "Why does PyTorch warn against using the fork start method with CUDA in multiprocessing?",
+      "expected_sources": [
+        "multiprocessing.md"
+      ],
+      "retrieval_ms": 4.43,
+      "top_k_chunk_ids": [
+        "multiprocessing.md::2",
+        "cuda.md::52",
+        "cuda.md::13",
+        "cuda.md::61"
+      ],
+      "top_k_scores": [
+        0.7507,
+        0.6841,
+        0.658,
+        0.6564
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.25
+    },
+    {
+      "id": "c07",
+      "category": "conceptual",
+      "question": "Why do DataLoader workers sometimes produce identical random numbers across epochs or workers, and how do you fix it?",
+      "expected_sources": [
+        "faq.md",
+        "randomness.md"
+      ],
+      "retrieval_ms": 4.9,
+      "top_k_chunk_ids": [
+        "faq.md::6",
+        "randomness.md::12",
+        "randomness.md::1",
+        "ddp.md::7"
+      ],
+      "top_k_scores": [
+        0.7393,
+        0.5704,
+        0.4646,
+        0.4146
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.5
+    },
+    {
+      "id": "c08",
+      "category": "conceptual",
+      "question": "Why does PyTorch recommend saving a module's state_dict instead of pickling the entire module directly?",
+      "expected_sources": [
+        "serialization.md"
+      ],
+      "retrieval_ms": 4.46,
+      "top_k_chunk_ids": [
+        "modules.md::13",
+        "serialization.md::4",
+        "modules.md::14",
+        "serialization.md::5"
+      ],
+      "top_k_scores": [
+        0.7716,
+        0.6756,
+        0.6744,
+        0.6468
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 0.5,
+      "mrr_wide": 0.5,
+      "precision_k": 0.5
+    },
+    {
+      "id": "c09",
+      "category": "conceptual",
+      "question": "How does DistributedDataParallel overlap gradient synchronization with the backward pass?",
+      "expected_sources": [
+        "ddp.md"
+      ],
+      "retrieval_ms": 4.18,
+      "top_k_chunk_ids": [
+        "ddp.md::6",
+        "ddp.md::11",
+        "ddp.md::0",
+        "ddp.md::5"
+      ],
+      "top_k_scores": [
+        0.5909,
+        0.5724,
+        0.5497,
+        0.5454
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.5
+    },
+    {
+      "id": "c10",
+      "category": "conceptual",
+      "question": "What is LocalTensor in PyTorch and how does it help debug SPMD or DTensor code?",
+      "expected_sources": [
+        "local_tensor_tutorial.md"
+      ],
+      "retrieval_ms": 3.96,
+      "top_k_chunk_ids": [
+        "local_tensor_tutorial.md::3",
+        "local_tensor_tutorial.md::1",
+        "local_tensor_tutorial.md::2",
+        "local_tensor_tutorial.md::4"
+      ],
+      "top_k_scores": [
+        0.741,
+        0.7393,
+        0.7226,
+        0.7115
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 1.0
+    },
+    {
+      "id": "f01",
+      "category": "exact_flag",
+      "question": "What does the expandable_segments option in PYTORCH_ALLOC_CONF do for CUDA memory fragmentation?",
+      "expected_sources": [
+        "cuda.md"
+      ],
+      "retrieval_ms": 4.12,
+      "top_k_chunk_ids": [
+        "cuda.md::28",
+        "cuda.md::22",
+        "xpu.md::8",
+        "cuda.md::27"
+      ],
+      "top_k_scores": [
+        0.7501,
+        0.6955,
+        0.6955,
+        0.6897
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.25
+    },
+    {
+      "id": "f02",
+      "category": "exact_flag",
+      "question": "What is the relationship between PYTORCH_ALLOC_CONF and PYTORCH_CUDA_ALLOC_CONF, and what allocator backends can be configured?",
+      "expected_sources": [
+        "cuda.md"
+      ],
+      "retrieval_ms": 4.16,
+      "top_k_chunk_ids": [
+        "cuda.md::21",
+        "cuda.md::35",
+        "cuda.md::22",
+        "cuda.md::25"
+      ],
+      "top_k_scores": [
+        0.6642,
+        0.6536,
+        0.6464,
+        0.6364
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.5
+    },
+    {
+      "id": "f03",
+      "category": "exact_flag",
+      "question": "How does garbage_collection_threshold work in the PyTorch CUDA memory allocator configuration?",
+      "expected_sources": [
+        "cuda.md"
+      ],
+      "retrieval_ms": 4.05,
+      "top_k_chunk_ids": [
+        "cuda.md::25",
+        "cuda.md::30",
+        "cuda.md::26",
+        "cuda.md::22"
+      ],
+      "top_k_scores": [
+        0.813,
+        0.73,
+        0.7059,
+        0.7014
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.5
+    },
+    {
+      "id": "f04",
+      "category": "exact_flag",
+      "question": "When should you set PYTORCH_NVML_BASED_CUDA_CHECK=1?",
+      "expected_sources": [
+        "cuda.md"
+      ],
+      "retrieval_ms": 4.6,
+      "top_k_chunk_ids": [
+        "cuda.md::61",
+        "cuda.md::21",
+        "hip.rst::3",
+        "randomness.md::7"
+      ],
+      "top_k_scores": [
+        0.7243,
+        0.6992,
+        0.6734,
+        0.6659
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.25
+    },
+    {
+      "id": "f05",
+      "category": "exact_flag",
+      "question": "How do you disable the caching allocator on AMD ROCm/HIP, and what environment variable controls it?",
+      "expected_sources": [
+        "hip.rst"
+      ],
+      "retrieval_ms": 4.37,
+      "top_k_chunk_ids": [
+        "xpu.md::9",
+        "hip.rst::21",
+        "hip.rst::7",
+        "hip.rst::10"
+      ],
+      "top_k_scores": [
+        0.5392,
+        0.5383,
+        0.5236,
+        0.5114
+      ],
+      "strict_hit_k": 0,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 0.0,
+      "mrr_wide": 0.125,
+      "precision_k": 0.0
+    },
+    {
+      "id": "f06",
+      "category": "exact_flag",
+      "question": "What does TORCH_HIPBLASLT_HEURISTIC_CACHE_LIMIT control on ROCm?",
+      "expected_sources": [
+        "hip.rst"
+      ],
+      "retrieval_ms": 4.73,
+      "top_k_chunk_ids": [
+        "hip.rst::20",
+        "hip.rst::8",
+        "hip.rst::7",
+        "hip.rst::9"
+      ],
+      "top_k_scores": [
+        0.7385,
+        0.6861,
+        0.6478,
+        0.6268
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.25
+    },
+    {
+      "id": "f07",
+      "category": "exact_flag",
+      "question": "What is the difference between TORCH_FORCE_WEIGHTS_ONLY_LOAD=1 and TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1?",
+      "expected_sources": [
+        "serialization.md"
+      ],
+      "retrieval_ms": 4.44,
+      "top_k_chunk_ids": [
+        "serialization.md::14",
+        "serialization.md::10",
+        "extending.md::34",
+        "serialization.md::9"
+      ],
+      "top_k_scores": [
+        0.6278,
+        0.5131,
+        0.4979,
+        0.4877
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.25
+    },
+    {
+      "id": "f08",
+      "category": "exact_flag",
+      "question": "Does setting PYTORCH_ENABLE_MPS_FALLBACK=1 allow double-precision (float64) tensors on the MPS backend?",
+      "expected_sources": [
+        "mps.md"
+      ],
+      "retrieval_ms": 4.43,
+      "top_k_chunk_ids": [
+        "mps.md::1",
+        "cuda.md::2",
+        "cuda.md::4",
+        "cuda.md::6"
+      ],
+      "top_k_scores": [
+        0.8084,
+        0.6452,
+        0.6393,
+        0.6347
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.25
+    },
+    {
+      "id": "f09",
+      "category": "exact_flag",
+      "question": "What does torch.use_deterministic_algorithms(True) do, and what CUBLAS_WORKSPACE_CONFIG setting is needed for deterministic cuBLAS operations?",
+      "expected_sources": [
+        "randomness.md",
+        "cuda.md"
+      ],
+      "retrieval_ms": 4.35,
+      "top_k_chunk_ids": [
+        "cuda.md::57",
+        "randomness.md::11",
+        "randomness.md::5",
+        "randomness.md::8"
+      ],
+      "top_k_scores": [
+        0.6391,
+        0.6289,
+        0.6253,
+        0.6047
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 1.0
+    },
+    {
+      "id": "f10",
+      "category": "exact_flag",
+      "question": "What are TORCH_ABI_VERSION and TORCH_TARGET_VERSION used for in the LibTorch Stable ABI?",
+      "expected_sources": [
+        "libtorch_stable_abi.md"
+      ],
+      "retrieval_ms": 4.11,
+      "top_k_chunk_ids": [
+        "libtorch_stable_abi.md::29",
+        "libtorch_stable_abi.md::30",
+        "libtorch_stable_abi.md::3",
+        "libtorch_stable_abi.md::14"
+      ],
+      "top_k_scores": [
+        0.8122,
+        0.791,
+        0.7526,
+        0.7497
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.5
+    },
+    {
+      "id": "u01",
+      "category": "unanswerable",
+      "question": "How do I configure DeepSpeed ZeRO Stage 3 parameter offloading to NVMe?",
+      "expected_sources": [],
+      "retrieval_ms": 4.66,
+      "top_k_chunk_ids": [
+        "serialization.md::11",
+        "amp_examples.md::3",
+        "get_start_xpu.md::16",
+        "get_start_xpu.md::18"
+      ],
+      "top_k_scores": [
+        0.4218,
+        0.3891,
+        0.379,
+        0.3754
+      ]
+    },
+    {
+      "id": "u02",
+      "category": "unanswerable",
+      "question": "How does FlashAttention-3 use Hopper TMA and warp specialization for FP8 attention?",
+      "expected_sources": [],
+      "retrieval_ms": 5.06,
+      "top_k_chunk_ids": [
+        "numerical_accuracy.md::8",
+        "extending.func.md::16",
+        "numerical_accuracy.md::11",
+        "extending.md::49"
+      ],
+      "top_k_scores": [
+        0.3957,
+        0.3613,
+        0.3554,
+        0.345
+      ]
+    },
+    {
+      "id": "u03",
+      "category": "unanswerable",
+      "question": "How do I quantize a Llama model to 4-bit NF4 using bitsandbytes in PyTorch?",
+      "expected_sources": [],
+      "retrieval_ms": 6.67,
+      "top_k_chunk_ids": [
+        "modules.md::28",
+        "cuda.md::2",
+        "cuda.md::6",
+        "cuda.md::11"
+      ],
+      "top_k_scores": [
+        0.4197,
+        0.4089,
+        0.3995,
+        0.3913
+      ]
+    },
+    {
+      "id": "u04",
+      "category": "unanswerable",
+      "question": "How does torch.distributed.fsdp.fully_shard (FSDP2) shard parameters using DTensor?",
+      "expected_sources": [],
+      "retrieval_ms": 4.84,
+      "top_k_chunk_ids": [
+        "ddp.md::10",
+        "extending.md::48",
+        "extending.md::34",
+        "ddp.md::9"
+      ],
+      "top_k_scores": [
+        0.4872,
+        0.4752,
+        0.4721,
+        0.4665
+      ]
+    },
+    {
+      "id": "u05",
+      "category": "unanswerable",
+      "question": "How do I export a model with dynamic batch dimensions using torch.export.Dim?",
+      "expected_sources": [],
+      "retrieval_ms": 4.68,
+      "top_k_chunk_ids": [
+        "extending.func.md::17",
+        "extending.func.md::19",
+        "get_start_xpu.md::18",
+        "get_start_xpu.md::16"
+      ],
+      "top_k_scores": [
+        0.5716,
+        0.5359,
+        0.5312,
+        0.5296
+      ]
+    },
+    {
+      "id": "u06",
+      "category": "unanswerable",
+      "question": "What are the main differences between torch.jit.trace and torch.jit.script in TorchScript?",
+      "expected_sources": [],
+      "retrieval_ms": 4.62,
+      "top_k_chunk_ids": [
+        "modules.md::2",
+        "extending.md::34",
+        "extending.md::56",
+        "extending.md::52"
+      ],
+      "top_k_scores": [
+        0.4741,
+        0.4609,
+        0.4374,
+        0.4364
+      ]
+    },
+    {
+      "id": "u07",
+      "category": "unanswerable",
+      "question": "How do I configure Triton autotuning configs with @triton.autotune for custom CUDA kernels?",
+      "expected_sources": [],
+      "retrieval_ms": 5.05,
+      "top_k_chunk_ids": [
+        "cuda.md::5",
+        "cuda.md::4",
+        "amp_examples.md::14",
+        "cuda.md::6"
+      ],
+      "top_k_scores": [
+        0.533,
+        0.5287,
+        0.4939,
+        0.4725
+      ]
+    }
+  ]
+}

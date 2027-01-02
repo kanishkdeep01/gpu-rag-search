@@ -1,0 +1,127 @@
+{
+  "summary": {
+    "run_name": "m1_baseline_full",
+    "mode": "full",
+    "k_primary": 4,
+    "k_wide": 10,
+    "retrieval": {
+      "overall_answerable": {
+        "count": 2,
+        "recall@4": 1.0,
+        "source_recall@4": 1.0,
+        "recall@10": 1.0,
+        "mrr@4": 1.0,
+        "mrr@10": 1.0,
+        "precision@4": 0.5
+      },
+      "by_category": {
+        "conceptual": {
+          "count": 2,
+          "recall@4": 1.0,
+          "source_recall@4": 1.0,
+          "recall@10": 1.0,
+          "mrr@4": 1.0,
+          "mrr@10": 1.0,
+          "precision@4": 0.5
+        }
+      },
+      "retrieval_latency_ms": {
+        "p50": 18.63,
+        "p95": 30.31,
+        "mean": 18.63
+      }
+    },
+    "rag": {
+      "error_count": 0,
+      "unanswerable_count": 0,
+      "abstention_rate": 0.0,
+      "answerable_count": 2,
+      "false_abstention_rate": 0.5,
+      "valid_citation_rate": 1.0,
+      "e2e_latency_ms": {
+        "p50": 27783.96,
+        "p95": 34905.81,
+        "mean": 27783.96
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "c01",
+      "category": "conceptual",
+      "question": "How does GradScaler prevent float16 gradient underflow during mixed precision training?",
+      "expected_sources": [
+        "amp_examples.md"
+      ],
+      "retrieval_ms": 5.65,
+      "top_k_chunk_ids": [
+        "amp_examples.md::0",
+        "randomness.md::8",
+        "amp_examples.md::2",
+        "amp_examples.md::4"
+      ],
+      "top_k_scores": [
+        0.586,
+        0.4777,
+        0.4658,
+        0.4622
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.25,
+      "e2e_ms": 35697.13,
+      "answer": "`GradScaler` helps perform the steps of gradient scaling, which improves convergence for networks with `float16` gradients (by default on CUDA and XPU) by minimizing gradient underflow [amp_examples.md::0].\n\nSpecifically, `scaler.scale(loss).backward()` produces scaled gradients [amp_examples.md::2]. After gradients are accumulated, `scaler.unscale_(optimizer)` can be used to unscale them if you need to inspect or modify `.grad` attributes (such as for gradient clipping) before stepping [amp_examples.md::2]. Otherwise, `scaler.step(optimizer)` internally unscales the gradients before calling `optimizer.step()` (unless `scaler.unscale_(optimizer)` was already called for that optimizer in that iteration) [amp_examples.md::4]. Finally, `scaler.update()` updates the scale for the next iteration [amp_examples.md::2].\n\nNote that the provided docs do not cover the underlying mathematical details of how gradient scaling prevents underflow beyond referencing the `<gradient-scaling>` section [amp_examples.md::0].",
+      "refused": true,
+      "cited_ids": [
+        "amp_examples.md::0",
+        "amp_examples.md::2",
+        "amp_examples.md::2",
+        "amp_examples.md::4",
+        "amp_examples.md::2",
+        "amp_examples.md::0"
+      ],
+      "citations_valid": true
+    },
+    {
+      "id": "c02",
+      "category": "conceptual",
+      "question": "How should you perform gradient clipping correctly when using GradScaler in Automatic Mixed Precision?",
+      "expected_sources": [
+        "amp_examples.md"
+      ],
+      "retrieval_ms": 31.61,
+      "top_k_chunk_ids": [
+        "amp_examples.md::2",
+        "amp_examples.md::0",
+        "amp_examples.md::3",
+        "amp_examples.md::5"
+      ],
+      "top_k_scores": [
+        0.5602,
+        0.5581,
+        0.4921,
+        0.4571
+      ],
+      "strict_hit_k": 1,
+      "source_hit_k": 1,
+      "strict_hit_wide": 1,
+      "mrr_k": 1.0,
+      "mrr_wide": 1.0,
+      "precision_k": 0.75,
+      "e2e_ms": 19870.8,
+      "answer": "To perform gradient clipping correctly when using `GradScaler` in Automatic Mixed Precision, you must call `scaler.unscale_(optimizer)` before clipping [amp_examples.md::2, amp_examples.md::3]. \n\nAll gradients produced by `scaler.scale(loss).backward()` are scaled; if you clip without unscaling first, the gradients' norm or maximum magnitude will also be scaled, making your requested threshold invalid [amp_examples.md::2]. Calling `scaler.unscale_(optimizer)` unscales the gradients of the optimizer's assigned parameters in-place so you can clip them as usual (for example, using `torch.nn.utils.clip_grad_norm_` or `torch.nn.utils.clip_grad_value_`) [amp_examples.md::2, amp_examples.md::3].\n\nHere is the example pattern from the documentation [amp_examples.md::3]:\n\n```python\nscaler = GradScaler()\n\nfor epoch in epochs:\n    for input, target in data:\n        optimizer.zero_grad()\n        with autocast(device_type='cuda', dtype=torch.float16):\n            output = model(input)\n            loss = loss_fn(output, target)\n        scaler.scale(loss).backward()\n\n        # Unscales the gradients of optimizer's assigned params in-place\n        scaler.unscale_(optimizer)\n\n        # Since the gradients of optimizer's assigned params are unscaled, clips as usual:\n        torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm)\n\n        # optimizer's gradients are already unscaled, so scaler.step does not unscale them,\n        # although it still skips optimizer.step() if the gradients contain infs or NaNs.\n        scaler.step(optimizer)\n\n        # Updates the scale for next iteration.\n        scaler.update()\n```\n\nNote that:\n- `scaler` records that `scaler.unscale_(optimizer)` was already called for that iteration, so `scaler.step(optimizer)` will not redundantly unscale them (though it still skips `optimizer.step()` if the gradients contain `inf`s or `NaN`s) [amp_examples.md::3].\n- If your model contains parameters assigned to another optimizer (e.g., `optimizer2`), you can call `scaler.unscale_(optimizer2)` separately to unscale those gradients as well [amp_examples.md::2, amp_examples.md::3].\n- `unscale_` should only be called once per optimizer [amp_examples.md::3]. If you are using gradient accumulation, call `unscale_` just before `step`, after all scaled gradients for the effective batch have been accumulated [amp_examples.md::5].",
+      "refused": false,
+      "cited_ids": [
+        "amp_examples.md::2",
+        "amp_examples.md::3",
+        "amp_examples.md::3",
+        "amp_examples.md::3",
+        "amp_examples.md::5"
+      ],
+      "citations_valid": true
+    }
+  ]
+}
